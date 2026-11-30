@@ -93,6 +93,14 @@
     put(v); run(v);
   };
 
+  /* 앱 안 🚪 나가기 / 🔑 링크 바꾸기 → 이 기기에 저장한 링크를 지우거나 새 링크로 바꿔요 (구글 앱 화면에서 온 말만 들어요) */
+  window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (!m || typeof m !== 'object' || !/^https:\/\/[\w.-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    if (m.fm === 'forget') { try { localStorage.removeItem(KEY); } catch (x) {} }
+    if (m.fm === 'relink' && typeof m.url === 'string' && OK.test(m.url) && get()) put(m.url);
+  });
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
