@@ -106,6 +106,7 @@
     .hero h1 { font-size: 40px; }
     .p2 { left: 120px; } .bubble { right: 0; max-width: 180px; font-size: 13px; }
   }
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -122,7 +123,8 @@
       <h1><span>찍은 사진,</span><br><span><em>링크 하나</em>로</span><br><span>함께 보고 소통해요</span></h1>
       <p>사진을 앨범으로 정리하고, 보여 주고 싶은 사람에게 링크 하나만 보내세요.<br>받은 사람은 휴대폰에서 바로 보고 ♥ · 댓글로 이야기해요.</p>
       <div class="ctas">
-        <a class="btn pri" href="start.html">나도 FotoMania 시작하기 →</a>
+        <a class="btn pri" href="app.html" id="openMine" hidden>📷 내 FotoMania 열기</a>
+        <a class="btn pri" href="start.html" id="startNew">나도 FotoMania 시작하기 →</a>
         <button class="btn" id="share">💌 친구에게 알려 주기</button>
       </div>
       <div class="note">무료 · 사진은 내 구글 드라이브에 · 휴대폰에 앱처럼 설치 <span id="installWrap" hidden>· <a href="#" id="install">📱 지금 설치</a></span></div>
@@ -185,12 +187,23 @@
   <h2>내 사진도 FotoMania로</h2>
   <p style="color:var(--muted);margin:0">구글 계정만 있으면 5분이면 시작해요.</p>
   <div class="ctas"><a class="btn pri" href="start.html">나도 시작하기 →</a><a class="btn" href="app.html">이미 쓰고 있어요 · 열기</a></div>
+  <p style="font-size:13px;color:#8a7c6b;margin-top:10px">이미 설치했다면 「시작하기」를 다시 누를 필요 없어요. <b>「이미 쓰고 있어요 · 열기」</b>나 휴대폰 홈 화면의 FotoMania 아이콘으로 열면 돼요.</p>
 </div></div>
 
 <footer>FotoMania · 사진 공유 · 함께 소통 — 사진은 언제나 내 구글 드라이브에</footer>
 <div class="toast" id="toast"></div>
 
 <script>
+  /* 이 기기에 내 FotoMania 링크가 저장돼 있으면(= 이미 설치·연결함) 「시작하기」 대신 「내 FotoMania 열기」를 앞에 */
+  (function () {
+    var v = ''; try { v = localStorage.getItem('fm-link') || ''; } catch (e) {}
+    if (!/^https:\/\/script\.google\.com\/.+\/exec\?/.test(v)) return;
+    document.documentElement.classList.add('fm-has');
+    var o = document.getElementById('openMine'), n = document.getElementById('startNew');
+    if (o) o.hidden = false;
+    if (n) { n.className = 'btn'; n.textContent = '처음이에요 · 나도 시작하기'; }
+  })();
+
   function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 2400); }
   /* 💌 친구에게 알려 주기: 휴대폰은 공유 창, PC는 주소 복사 */
   document.getElementById('share').onclick = function () {
